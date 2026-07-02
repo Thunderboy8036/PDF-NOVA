@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFNova ⭐ | Free Online PDF Tools</title>
+    <meta name="description" content="Merge PDF, split PDF, compress PDF, office to PDF, PDF to JPG and more! Every tool you need to work with PDFs in one place.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <a href="#" class="brand" id="logoLink">
+                <i class="fa-solid fa-file-pdf"></i>
+                PDFNova
+            </a>
+            <div class="menu">
+                <span class="menu--sm" id="menuToggle"><i class="fa-solid fa-bars"></i></span>
+                <span class="menu--md">All PDF tools <i class="fa-solid fa-chevron-down"></i></span>
+                <ul>
+                    <li><a href="#" class="nav-item-link" data-tool="merge_pdf">Merge PDF</a></li>
+                    <li><a href="#" class="nav-item-link" data-tool="split_pdf">Split PDF</a></li>
+                    <li><a href="#" class="nav-item-link" data-tool="compress_pdf">Compress PDF</a></li>
+                    <li class="nav-has-dropdown">
+                        <span>Convert PDF <i class="fa-solid fa-chevron-down"></i></span>
+                        <div class="nav-dropdown">
+                            <ul>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Convert to PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="jpg_to_pdf"><i class="fa-solid fa-image"></i> JPG to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="word_to_pdf"><i class="fa-solid fa-file-word"></i> WORD to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="powerpoint_to_pdf"><i class="fa-solid fa-file-powerpoint"></i> POWERPOINT to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="excel_to_pdf"><i class="fa-solid fa-file-excel"></i> EXCEL to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="html_to_pdf"><i class="fa-solid fa-globe"></i> HTML to PDF</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Convert from PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_jpg"><i class="fa-solid fa-file-image"></i> PDF to JPG</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_word"><i class="fa-solid fa-file-word"></i> PDF to WORD</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_powerpoint"><i class="fa-solid fa-file-powerpoint"></i> PDF to POWERPOINT</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_excel"><i class="fa-solid fa-file-excel"></i> PDF to EXCEL</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_pdfa"><i class="fa-solid fa-box-archive"></i> PDF to PDF/A</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="menu__main">
+                    <li class="nav-has-dropdown nav-has-dropdown--full">
+                        <span class="hide--sm" id="navAllTools">All PDF tools <i class="fa-solid fa-chevron-down"></i></span>
+                        <div class="nav-dropdown nav-dropdown--full">
+                            <ul>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Organize PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="merge_pdf"><i class="fa-solid fa-object-group"></i> Merge PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="split_pdf"><i class="fa-solid fa-scissors"></i> Split PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="remove_pages"><i class="fa-solid fa-file-minus"></i> Remove pages</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="extract_pages"><i class="fa-solid fa-file-export"></i> Extract pages</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="organize_pdf"><i class="fa-solid fa-folder-tree"></i> Organize PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="scan_to_pdf"><i class="fa-solid fa-camera"></i> Scan to PDF</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Optimize PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="compress_pdf"><i class="fa-solid fa-file-contract"></i> Compress PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="repair_pdf"><i class="fa-solid fa-wrench"></i> Repair PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="ocr_pdf"><i class="fa-solid fa-eye"></i> OCR PDF</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Convert to PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="jpg_to_pdf"><i class="fa-solid fa-image"></i> JPG to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="word_to_pdf"><i class="fa-solid fa-file-word"></i> WORD to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="powerpoint_to_pdf"><i class="fa-solid fa-file-powerpoint"></i> POWERPOINT to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="excel_to_pdf"><i class="fa-solid fa-file-excel"></i> EXCEL to PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="html_to_pdf"><i class="fa-solid fa-globe"></i> HTML to PDF</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Convert from PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_jpg"><i class="fa-solid fa-file-image"></i> PDF to JPG</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_word"><i class="fa-solid fa-file-word"></i> PDF to WORD</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_powerpoint"><i class="fa-solid fa-file-powerpoint"></i> PDF to POWERPOINT</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_excel"><i class="fa-solid fa-file-excel"></i> PDF to EXCEL</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_to_pdfa"><i class="fa-solid fa-box-archive"></i> PDF to PDF/A</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">Edit PDF</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="edit_pdf"><i class="fa-solid fa-pen-to-square"></i> Edit PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="rotate_pdf"><i class="fa-solid fa-rotate"></i> Rotate PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="watermark_pdf"><i class="fa-solid fa-stamp"></i> Add watermark</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="page_numbers"><i class="fa-solid fa-list-ol"></i> Add page numbers</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="crop_pdf"><i class="fa-solid fa-crop"></i> Crop PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_forms"><i class="fa-solid fa-check-square"></i> PDF Forms</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">PDF Security</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="unlock_pdf"><i class="fa-solid fa-lock-open"></i> Unlock PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="protect_pdf"><i class="fa-solid fa-lock"></i> Protect PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="sign_pdf"><i class="fa-solid fa-signature"></i> Sign PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="redact_pdf"><i class="fa-solid fa-marker"></i> Redact PDF</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="compare_pdf"><i class="fa-solid fa-not-equal"></i> Compare PDF</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li><div class="nav__title">PDF Intelligence</div></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="pdf_summarize"><i class="fa-solid fa-robot"></i> AI Summarizer</a></li>
+                                        <li><a href="#" class="nav-item-link" data-tool="translate_pdf"><i class="fa-solid fa-language"></i> Translate PDF</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="link--secondary hide--sm">Login</a>
+                <a href="#" class="btn btn--sm hide--sm">Sign up</a>
+                <ul>
+                    <li class="nav-has-dropdown">
+                        <span><i class="fa-solid fa-ellipsis-vertical"></i></span>
+                        <div class="nav-dropdown nav-dropdown--left">
+                            <a href="#" class="navbar__item--xs">Pricing</a>
+                            <a href="#" class="navbar__item--xs">About us</a>
+                            <a href="#" class="navbar__item--xs">Contact</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="mobile-nav-item" data-tool="merge_pdf">Merge PDF</a>
+        <a href="#" class="mobile-nav-item" data-tool="split_pdf">Split PDF</a>
+        <a href="#" class="mobile-nav-item" data-tool="compress_pdf">Compress PDF</a>
+        <a href="#" class="mobile-nav-item" data-tool="pdf_to_jpg">PDF to JPG</a>
+        <a href="#" class="mobile-nav-item" data-tool="jpg_to_pdf">JPG to PDF</a>
+        <a href="#" class="mobile-nav-item" data-tool="pdf_to_word">PDF to Word</a>
+        <a href="#" class="mobile-nav-item" data-tool="word_to_pdf">Word to PDF</a>
+        <a href="#" class="mobile-nav-item" id="mobileAllTools">All PDF Tools</a>
+    </div>
+
+    <div class="main">
+        <div class="pattern-bg"></div>
+
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- HOME STATE -->
+        <section id="stateHome" class="state-section active">
+            <div class="home-title">
+                <h1 class="home-title__title">Every tool you need to work with PDFs in one place</h1>
+                <p class="home-title__subtitle">Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.</p>
+            </div>
+
+            <div class="tools__filter">
+                <div class="tag active" data-filter="all">All</div>
+                <div class="tag workflows" data-filter="workflows">Workflows</div>
+                <div class="tag" data-filter="organize">Organize PDF</div>
+                <div class="tag" data-filter="optimize">Optimize PDF</div>
+                <div class="tag" data-filter="convert">Convert PDF</div>
+                <div class="tag" data-filter="edit">Edit PDF</div>
+                <div class="tag" data-filter="security">PDF Security</div>
+                <div class="tag" data-filter="intelligence">PDF Intelligence</div>
+            </div>
+
+            <div class="tools__container">
+                <!-- ===== ORGANIZE PDF ===== -->
+                <div class="tools__item" data-category="organize" data-tool="merge_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-object-group"></i></div>
+                        <h3>Merge PDF</h3>
+                        <p>Combine PDFs in the order you want with the easiest PDF merger available.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="organize" data-tool="split_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-scissors"></i></div>
+                        <h3>Split PDF</h3>
+                        <p>Separate one page or a whole set for easy conversion into independent PDF files.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="organize" data-tool="remove_pages">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-file-minus"></i></div>
+                        <h3>Remove pages</h3>
+                        <p>Delete pages from your PDF files easily. Choose the pages you want to remove.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="organize" data-tool="extract_pages">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-file-export"></i></div>
+                        <h3>Extract pages</h3>
+                        <p>Extract pages from a PDF file and save them as separate PDF documents.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="organize" data-tool="organize_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-folder-tree"></i></div>
+                        <h3>Organize PDF</h3>
+                        <p>Sort, add, delete, or rotate pages of a PDF in a visual interface.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="organize" data-tool="scan_to_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--organize"><i class="fa-solid fa-camera"></i></div>
+                        <h3>Scan to PDF</h3>
+                        <p>Capture document scans from your device and convert them instantly to PDF.</p>
+                    </a>
+                </div>
+
+                <!-- ===== OPTIMIZE PDF ===== -->
+                <div class="tools__item" data-category="optimize" data-tool="compress_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--optimize"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3>Compress PDF</h3>
+                        <p>Reduce file size while optimizing for maximal PDF quality.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="optimize" data-tool="repair_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--optimize"><i class="fa-solid fa-wrench"></i></div>
+                        <h3>Repair PDF</h3>
+                        <p>Repair a damaged PDF and recover data from corrupt PDF files.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="optimize" data-tool="ocr_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--optimize"><i class="fa-solid fa-eye"></i></div>
+                        <h3>OCR PDF</h3>
+                        <p>Easily convert scanned PDF into searchable and selectable documents.</p>
+                    </a>
+                </div>
+
+                <!-- ===== CONVERT PDF ===== -->
+                <div class="tools__item" data-category="convert" data-tool="pdf_to_word" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-word"></i></div>
+                        <h3>PDF to Word</h3>
+                        <p>Easily convert your PDF files into easy to edit DOC and DOCX documents.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="pdf_to_powerpoint">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-powerpoint"></i></div>
+                        <h3>PDF to PowerPoint</h3>
+                        <p>Turn your PDF files into easy to edit PPT and PPTX slideshows.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="pdf_to_excel">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-excel"></i></div>
+                        <h3>PDF to Excel</h3>
+                        <p>Pull data straight from PDFs into Excel spreadsheets in seconds.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="pdf_to_jpg" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-image"></i></div>
+                        <h3>PDF to JPG <span class="badge-active">REAL</span></h3>
+                        <p>Convert each PDF page into a JPG or extract all images contained in a PDF.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="pdf_to_pdfa">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-box-archive"></i></div>
+                        <h3>PDF to PDF/A</h3>
+                        <p>Convert your PDF to PDF/A format for long-term archiving and preservation.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="word_to_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-word"></i></div>
+                        <h3>Word to PDF</h3>
+                        <p>Make DOC and DOCX files easy to read by converting them to PDF.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="powerpoint_to_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-powerpoint"></i></div>
+                        <h3>PowerPoint to PDF</h3>
+                        <p>Make PPT and PPTX slideshows easy to view by converting them to PDF.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="excel_to_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-file-excel"></i></div>
+                        <h3>Excel to PDF</h3>
+                        <p>Make EXCEL spreadsheets easy to read by converting them to PDF.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="jpg_to_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-image"></i></div>
+                        <h3>JPG to PDF</h3>
+                        <p>Convert images to PDF in seconds. Easily adjust orientation and margins.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="convert" data-tool="html_to_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--convert"><i class="fa-solid fa-globe"></i></div>
+                        <h3>HTML to PDF</h3>
+                        <p>Convert web pages to PDF with a simple click. Copy and paste the URL.</p>
+                    </a>
+                </div>
+
+                <!-- ===== EDIT PDF ===== -->
+                <div class="tools__item" data-category="edit" data-tool="edit_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <h3>Edit PDF</h3>
+                        <p>Add text, images, shapes or freehand annotations to a PDF document.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="edit" data-tool="rotate_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-rotate"></i></div>
+                        <h3>Rotate PDF</h3>
+                        <p>Rotate your PDFs the way you need them. You can even rotate multiple PDFs at once!</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="edit" data-tool="watermark_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-stamp"></i></div>
+                        <h3>Watermark</h3>
+                        <p>Stamp an image or text over your PDF. Choose typography, transparency and position.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="edit" data-tool="page_numbers">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-list-ol"></i></div>
+                        <h3>Page numbers</h3>
+                        <p>Add page numbers into PDFs with ease. Choose position, dimensions, typography.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="edit" data-tool="crop_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-crop"></i></div>
+                        <h3>Crop PDF</h3>
+                        <p>Crop margins of PDF documents or select specific areas to keep.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="edit" data-tool="pdf_forms">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--edit"><i class="fa-solid fa-check-square"></i></div>
+                        <h3>PDF Forms</h3>
+                        <p>Create interactive fillable PDF forms or fill them yourself with ease.</p>
+                    </a>
+                </div>
+
+                <!-- ===== PDF SECURITY ===== -->
+                <div class="tools__item" data-category="security" data-tool="unlock_pdf" data-workflow="true">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--security"><i class="fa-solid fa-lock-open"></i></div>
+                        <h3>Unlock PDF</h3>
+                        <p>Remove PDF password security, giving you the freedom to use your PDFs as you want.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="security" data-tool="protect_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--security"><i class="fa-solid fa-lock"></i></div>
+                        <h3>Protect PDF</h3>
+                        <p>Protect PDF files with a password. Encrypt PDF documents to prevent unauthorized access.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="security" data-tool="sign_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--security"><i class="fa-solid fa-signature"></i></div>
+                        <h3>Sign PDF</h3>
+                        <p>Sign yourself or request electronic signatures from others.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="security" data-tool="redact_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--security"><i class="fa-solid fa-marker"></i></div>
+                        <h3>Redact PDF</h3>
+                        <p>Permanently remove sensitive information from a PDF with redaction tools.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="security" data-tool="compare_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--security"><i class="fa-solid fa-not-equal"></i></div>
+                        <h3>Compare PDF</h3>
+                        <p>Show a side-by-side document comparison and easily spot changes between versions.</p>
+                    </a>
+                </div>
+
+                <!-- ===== PDF INTELLIGENCE ===== -->
+                <div class="tools__item" data-category="intelligence" data-tool="pdf_summarize">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--intelligence"><i class="fa-solid fa-robot"></i></div>
+                        <h3>AI Summarizer</h3>
+                        <p>Quickly generate concise summaries from articles, paragraphs, and essays.</p>
+                    </a>
+                </div>
+                <div class="tools__item" data-category="intelligence" data-tool="translate_pdf">
+                    <a href="#" class="tools__item-link">
+                        <div class="tools__item__icon tools__icon--intelligence"><i class="fa-solid fa-language"></i></div>
+                        <h3>Translate PDF</h3>
+                        <p>Easily translate PDF files powered by AI. Keep fonts, layout, and formatting intact.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LANDING STATE -->
+        <section id="stateLanding" class="state-section">
+            <div class="hero-header">
+                <h1 class="hero-title" id="uploadTitle">PDF to JPG</h1>
+                <p class="hero-subtitle" id="uploadSubtitle">Convert PDF pages to JPG images or extract embedded images from PDF files.</p>
+            </div>
+            <div class="upload-container" id="dropZone">
+                <div class="upload-inner">
+                    <div class="upload-icon-wrapper" id="uploadIconWrapper">
+                        <div class="icon-card pdf-card"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div class="icon-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="icon-card jpg-card"><i class="fa-solid fa-file-image"></i></div>
+                    </div>
+                    <label class="btn-upload" for="fileInput">
+                        <span id="uploadBtnText">Select PDF files</span>
+                        <input type="file" id="fileInput" multiple style="display: none;">
+                    </label>
+                    <p class="upload-hint" id="uploadDropHint">or drop PDFs here</p>
+                    <div class="cloud-buttons">
+                        <button class="btn-cloud" title="Upload from Google Drive"><i class="fa-brands fa-google-drive"></i></button>
+                        <button class="btn-cloud" title="Upload from Dropbox"><i class="fa-brands fa-dropbox"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE STATE -->
+        <section id="stateWorkspace" class="state-section">
+            <div class="workspace-layout">
+                <div class="workspace-main">
+                    <div class="files-header">
+                        <h2 id="workspaceDocsTitle">Selected Documents</h2>
+                        <span class="file-count-badge" id="fileCountBadge">1 file</span>
+                    </div>
+                    <div class="files-grid" id="filesGrid">
+                        <div class="file-card add-card" id="addMoreCard">
+                            <div class="add-inner">
+                                <i class="fa-solid fa-plus-circle"></i>
+                                <span>Add more files</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="workspace-sidebar">
+                    <div class="sidebar-header">
+                        <h3 id="sidebarTitle">PDF to JPG Options</h3>
+                    </div>
+                    <div id="dynamicOptionsContainer"></div>
+                    <button class="btn-convert" id="btnConvert">
+                        <span id="btnConvertText">Convert to JPG</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PROCESSING STATE -->
+        <section id="stateProcessing" class="state-section">
+            <div class="processing-container">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="160" height="160">
+                        <circle class="progress-ring-circle-bg" stroke="#e2e8f0" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                        <circle class="progress-ring-circle" id="progressCircle" stroke="#ee6c4d" stroke-width="8" stroke-dasharray="439.82" stroke-dashoffset="439.82" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
+                    </svg>
+                    <div class="progress-text" id="progressPercentage">0%</div>
+                </div>
+                <h2 class="processing-title" id="processingTitle">Converting PDF to JPG...</h2>
+                <p class="processing-status" id="processingStatus">Parsing document pages...</p>
+                <div class="processing-bar-wrapper">
+                    <div class="processing-bar-fill" id="progressBarFill" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD STATE -->
+        <section id="stateDownload" class="state-section">
+            <div class="download-container">
+                <div class="download-icon-success" id="downloadIcon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h1 class="download-title" id="downloadTitleText">PDF pages have been converted to JPG!</h1>
+                <p class="download-subtitle" id="downloadSubtitle">Your download has started. If it didn't start automatically, click the button below.</p>
+                <a href="#" class="btn-download" id="btnDownload" download>
+                    <i class="fa-solid fa-download"></i>
+                    <span id="btnDownloadText">Download JPG images</span>
+                </a>
+                <div class="download-details" id="downloadDetails">
+                    <span>1 file converted • 5 JPG images • 1.4 MB ZIP</span>
+                </div>
+                <div class="success-actions">
+                    <button class="btn-secondary" id="btnConvertAnother">
+                        <i class="fa-solid fa-rotate-left"></i> Convert another PDF
+                    </button>
+                    <button class="btn-secondary-outline" id="btnCopyLink">
+                        <i class="fa-solid fa-link"></i> Copy Link
+                    </button>
+                </div>
+                <div class="cloud-save-section">
+                    <p>Save to Cloud:</p>
+                    <div class="cloud-save-buttons">
+                        <button class="btn-cloud-save" title="Save to Google Drive"><i class="fa-brands fa-google-drive"></i> Drive</button>
+                        <button class="btn-cloud-save" title="Save to Dropbox"><i class="fa-brands fa-dropbox"></i> Dropbox</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">PDFNova</span>
+                <p>The premium client-side PDF suite for speed, simplicity, and total file privacy.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <a href="#" class="footer-tool-link" data-tool="merge_pdf">Merge PDF</a>
+                    <a href="#" class="footer-tool-link" data-tool="compress_pdf">Compress PDF</a>
+                    <a href="#" class="footer-tool-link" data-tool="pdf_to_word">PDF to Word</a>
+                    <a href="#" class="footer-tool-link" data-tool="edit_pdf">Edit PDF</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Resources</h5>
+                    <a href="#" class="footer-tool-link" data-tool="pdf_to_jpg">PDF to JPG</a>
+                    <a href="#" class="footer-tool-link" data-tool="jpg_to_pdf">JPG to PDF</a>
+                    <a href="#" class="footer-tool-link" data-tool="word_to_pdf">Word to PDF</a>
+                    <a href="#" class="footer-tool-link" data-tool="unlock_pdf">Unlock PDF</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Cookie Preferences</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PDFNova. Developed for high-fidelity client-side file conversion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
